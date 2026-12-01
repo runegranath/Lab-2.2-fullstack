@@ -7,21 +7,21 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Run the migrations.
+     * Skapar tabellen 'discgolf' i databasen med fält för discarnas egenskaper.
      */
     public function up(): void
     {
         Schema::create('discgolf', function (Blueprint $table) {
-            $table->id();
-            $table->string('name');
-            $table->integer('speed');
-            $table->boolean('in_bag')->default(true);
-            $table->timestamps();
+            $table->id();                               // Primärnyckel 
+            $table->string('name');                     // Textsträng: discens namn
+            $table->integer('speed');                   // Heltal: discens fartvärde (15 är max)
+            $table->boolean('in_bag')->default(true);   // Boolean: om jag äger discen
+            $table->timestamps();                       // Skapar automatiskt kolumnerna created_at och updated_at
         });
     }
 
     /**
-     * Reverse the migrations.
+     * Rullar tillbaka migreringen genom att ta bort tabellen om den finns.
      */
     public function down(): void
     {
