@@ -1,8 +1,7 @@
 <?php
 
-use Illuminate\Http\Request;
+use App\Http\Controllers\DiscgolfController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/user', function (Request $request) {
-    return $request->user();
-})->middleware('auth:sanctum');
+// Skapar automatiskt alla CRUD-routes under /api/discs
+Route::apiResource('discs', DiscgolfController::class);
