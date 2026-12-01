@@ -1,59 +1,95 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Discgolf REST API (Laravel)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Ett REST-baserat webb-API byggt med **Laravel** för att hantera en samling av discgolf-discar. API:et stöder fullständig CRUD-funktionalitet (`GET`, `POST`, `PUT`, `DELETE`), lagrar data i en **SQLite**-databas och returnerar samtliga svar i **JSON**-format med validering och tydliga HTTP-statuskoder.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Databasstruktur
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Webbtjänsten använder en SQLite-databas med tabellen **`discgolf`**:
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+| Kolumn       | Datatyp   | Beskrivning                                          | Krav / Regler                        |
+| :----------- | :-------- | :--------------------------------------------------- | :----------------------------------- |
+| `id`         | Integer   | Unikt ID för varje disc                              | Primärnyckel (auto-increment)        |
+| `name`       | String    | Discens namn och modell (t.ex. _"Innova Destroyer"_) | Obligatorisk, max 255 tecken         |
+| `speed`      | Integer   | Discens fartvärde                                    | Obligatorisk, heltal mellan 1 och 15 |
+| `in_bag`     | Boolean   | Anger om discen ligger i väskan (`true` / `false`)   | Obligatorisk (`true` / `false`)      |
+| `created_at` | Timestamp | Tidpunkt då posten skapades                          | Sätts automatiskt av Laravel         |
+| `updated_at` | Timestamp | Tidpunkt då posten senast uppdaterades               | Sätts automatiskt av Laravel         |
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## Installation och körning lokalt
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+1. **Klona repot och gå in i projektmappen:**
 
-## Laravel Sponsors
+    ```bash
+    git clone [https://github.com/runegranath/Lab-2.2-fullstack.git](https://github.com/runegranath/Lab-2.2-fullstack.git)
+    cd Lab-2.2-fullstack
+    ```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+2. **Installera PHP-beroenden med Composer:**
 
-### Premium Partners
+    ```bash
+    composer install
+    ```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+3. **Skapa miljöfil och applikationsnyckel:**
 
-## Contributing
+    ```bash
+    cp .env.example .env
+    php artisan key:generate
+    ```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+4. **Skapa SQLite-databasen och kör migreringar:**
 
-## Code of Conduct
+    ```bash
+    php artisan migrate
+    ```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+5. **Starta utvecklingsservern:**
+    ```bash
+    php artisan serve
+    ```
+    API:et är nu tillgängligt på `http://127.0.0.1:8000/api/discs`.
 
-## Security Vulnerabilities
+---
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## API-endpoints (CRUD)
 
-## License
+Samtliga anrop bör inkludera headern `Accept: application/json` (samt `Content-Type: application/json` vid `POST` och `PUT`).
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+| Metod    | Endpoint          | Beskrivning                                  | Statuskoder                                            |
+| :------- | :---------------- | :------------------------------------------- | :----------------------------------------------------- |
+| `GET`    | `/api/discs`      | Hämtar alla discar i databasen               | `200 OK`                                               |
+| `GET`    | `/api/discs/{id}` | Hämtar en specifik disc utifrån dess ID      | `200 OK`, `404 Not Found`                              |
+| `POST`   | `/api/discs`      | Skapar och sparar en ny disc                 | `201 Created`, `422 Unprocessable Content`             |
+| `PUT`    | `/api/discs/{id}` | Uppdaterar en befintlig disc utifrån dess ID | `200 OK`, `404 Not Found`, `422 Unprocessable Content` |
+| `DELETE` | `/api/discs/{id}` | Raderar en disc utifrån dess ID              | `200 OK`, `404 Not Found`                              |
+
+---
+
+## Exempel på JSON-anrop och svar
+
+### Skapa eller uppdatera en disc (`POST` / `PUT`)
+
+**Request Body:**
+
+```json
+{
+    "name": "Innova Destroyer",
+    "speed": 12,
+    "in_bag": true
+}
+```
+
+**Response (`201 Created` / `200 OK`):**
+
+```json
+{
+    "id": 1,
+    "name": "Innova Destroyer",
+    "speed": 12,
+    "in_bag": true,
+    "created_at": "2026-12-01T17:00
+```
