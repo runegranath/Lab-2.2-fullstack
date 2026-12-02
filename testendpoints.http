@@ -1,9 +1,9 @@
 ### 1. GET - Hämta alla discar (ska ge en tom lista [] först)
-GET http://127.0.0.1:8000/api/discs
+GET https://discgolf-api-lab2.onrender.com/api/discs
 Accept: application/json
 
 ### 2. POST - Skapa en ny disc (ger status 201 Created)
-POST http://127.0.0.1:8000/api/discs
+POST https://discgolf-api-lab2.onrender.com/api/discs
 Content-Type: application/json
 Accept: application/json
 
@@ -14,7 +14,7 @@ Accept: application/json
 }
 
 ### 3. POST - Testa valideringen (saknar fält -> ska ge fel 422)
-POST http://127.0.0.1:8000/api/discs
+POST https://discgolf-api-lab2.onrender.com/api/discs
 Content-Type: application/json
 Accept: application/json
 
@@ -23,11 +23,11 @@ Accept: application/json
 }
 
 ### 4. GET - Hämta en specifik disc med id 1
-GET http://127.0.0.1:8000/api/discs/1
+GET https://discgolf-api-lab2.onrender.com/api/discs/1
 Accept: application/json
 
 ### 5. PUT - Uppdatera disc med id 1
-PUT http://127.0.0.1:8000/api/discs/1
+PUT https://discgolf-api-lab2.onrender.com/api/discs/1
 Content-Type: application/json
 Accept: application/json
 
@@ -38,6 +38,6 @@ Accept: application/json
 }
 
 ### 6. DELETE - Radera disc med id 1
-DELETE http://127.0.0.1:8000/api/discs/1
+DELETE https://discgolf-api-lab2.onrender.com/api/discs/1
 Accept: application/json
 
