@@ -1,5 +1,6 @@
 # Discgolf REST API (Laravel)
 
+Länk till publicering på Render: [https://discgolf-api-lab2.onrender.com/api/discs](https://discgolf-api-lab2.onrender.com/api/discs)
 Ett REST-baserat webb-API byggt med **Laravel** för att hantera en samling av discgolf-discar. API:et stöder fullständig CRUD-funktionalitet (`GET`, `POST`, `PUT`, `DELETE`), lagrar data i en **SQLite**-databas och returnerar samtliga svar i **JSON**-format med validering och tydliga HTTP-statuskoder.
 
 ---
